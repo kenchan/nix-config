@@ -148,7 +148,7 @@ in
       "macskk"
       "notion"
     ];
-    masApps = { };               # e.g. "Xcode" = 497799835;
+    # no masApps: App Store apps are installed and updated in the App Store, not by switch
   };
 
   system.defaults = {
