@@ -162,6 +162,7 @@ in
     };
     finder = {
       AppleShowAllExtensions = true;
+      AppleShowAllFiles = true;
       ShowPathbar = true;
       FXPreferredViewStyle = "Nlsv";   # list view
     };
