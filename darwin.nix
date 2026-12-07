@@ -147,6 +147,7 @@ in
       "chatgpt"                        # includes the Codex desktop app since 2026-07
       "claude-code@latest"             # the CLI, latest channel ("claude-code" is stable)
       "discord"
+      "jabra-direct"
       "macskk"
       "notion"
     ];
