@@ -4,11 +4,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "herdr-app";
-  version = "0.1.20-r1";
+  version = "0.1.21-r1";
 
   src = fetchurl {
     url = "https://github.com/kenchan/herdr-app/releases/download/${finalAttrs.version}/herdr-app-macos-aarch64.tar.gz";
-    hash = "sha256-F3yneY65OMgZGm7A33IIrUL5OgSiFwwtbeL0VxC/cf8=";
+    hash = "sha256-/MTVO9GnEd1PLtorBp2ssr776/dMB2ZmBMZos5D3rdE=";
   };
 
   sourceRoot = ".";
