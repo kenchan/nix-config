@@ -75,7 +75,6 @@ in
 
     # CLI tools (language runtimes and dev tools come from mise)
     bat
-    codex                              # not mise's npm package: this native build needs no node, so hc-resume can resume it outside fish
     consul-template
     direnv
     doggo
