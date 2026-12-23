@@ -149,6 +149,7 @@ in
       "jabra-direct"
       "macskk"
       "notion"
+      "obsidian"
     ];
     # no masApps: App Store apps are installed and updated in the App Store, not by switch
   };
