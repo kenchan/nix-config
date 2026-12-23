@@ -22,6 +22,15 @@ The configuration is named `default` rather than after the hostname, so always p
 sudo darwin-rebuild switch --flake ~/src/github.com/kenchan/nix-config#default
 ```
 
+Run it from **Terminal.app with Full Disk Access** (System Settings → Privacy & Security → Full Disk Access,
+then reopen Terminal). Since macOS 27, other apps cannot read or write macSKK's sandbox container, even as
+root, so without it switch stops at the macSKK dictionaries with "Operation not permitted".
+
+- Adding the container's folder under Files & Folders is not enough.
+- Do not run it from Herdr. Its terminals belong to a separate app, Herdr Core, and granting that one would
+  open the whole disk to every agent running there.
+- You can turn the permission off again afterwards.
+
 `switch` only applies the configuration; it does not upgrade anything. Homebrew installs newly added
 casks but never upgrades or uninstalls (`onActivation.cleanup = "none"`), so after removing an app from
 `casks`, uninstall it by hand:
@@ -32,7 +41,8 @@ brew uninstall --cask <name>
 
 ## Update
 
-`update-world` in dotfiles updates everything. On macOS it runs the steps that ask for Touch ID first:
+`update-world` in dotfiles updates everything. On macOS it includes `switch`, so run it from Terminal.app
+with Full Disk Access as above. The steps that ask for Touch ID come first:
 
 1. `brew update` and `brew upgrade`
 2. `nix flake update` and `darwin-rebuild switch`, after Homebrew because upgrading macSKK unregisters its
@@ -68,6 +78,7 @@ by hand.
    ```
    - The `/etc` files the Nix installer wrote (`nix/nix.conf`, `zshrc`, `bashrc`, ...) are moved aside to
      `<name>.before-nix-darwin`.
+   - Give Terminal.app Full Disk Access first (see [Apply](#apply)).
    - Run it while logged in to the GUI and online; it downloads the Lima VM image, which takes a few minutes.
    - Then switch again with `darwin-rebuild`. macSKK creates its dictionary folder on first launch
      (at the end of the first switch), so the dictionaries are installed by the second one.
